@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Account Deletion - Poker Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: #1e293b;
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5);
+            border: 1px solid #334155;
+        }
+        
+        h1 {
+            color: #fbbf24;
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            color: #94a3b8;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .info-box {
+            background-color: #2d3748;
+            border-left: 4px solid #fbbf24;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+        }
+        
+        .info-box p {
+            color: #e2e8f0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .info-box strong {
+            color: #fbbf24;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            color: #e2e8f0;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        input[type="email"],
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background-color: #334155;
+            border: 1px solid #4b5563;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #fbbf24;
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        button {
+            background-color: #fbbf24;
+            color: #0f172a;
+            border: none;
+            padding: 14px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            background-color: #f59e0b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+        }
+        
+        .note {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #2d3748;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #9ca3af;
+            border: 1px solid #4b5563;
+        }
+        
+        .note p {
+            margin-bottom: 8px;
+        }
+        
+        .note ul {
+            padding-left: 20px;
+        }
+        
+        .note li {
+            margin-bottom: 4px;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 12px;
+        }
+        
+        .footer a {
+            color: #fbbf24;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .success-message {
+            display: none;
+            background-color: #10b981;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Request Account Deletion</h1>
+        <p class="subtitle">Global Poker - Account Deletion Request Form</p>
+        
+        <div class="info-box">
+            <p><strong>⚠️ Important:</strong> Deleting your account will permanently remove:</p>
+            <ul style="color: #e2e8f0; margin-top: 10px; padding-left: 20px;">
+                <li>Your profile information (username, email)</li>
+                <li>All game progress and statistics</li>
+                <li>Your coin balance (this cannot be refunded)</li>
+                <li>Friend lists and game history</li>
+            </ul>
+            <p style="margin-top: 15px; color: #fbbf24;"><strong>This action cannot be undone!</strong></p>
+        </div>
+
+        <div id="successMessage" class="success-message">
+            ✅ Your deletion request has been submitted! You will receive a confirmation email within 48 hours.
+        </div>
+
+        <form id="deletionForm" action="mailto:aqeel.raja83939@gmail.com" method="post" enctype="text/plain">
+            <div class="form-group">
+                <label for="email">📧 Email Address (required):</label>
+                <input type="email" id="email" name="email" required placeholder="Enter the email linked to your account">
+            </div>
+
+            <div class="form-group">
+                <label for="username">👤 Username (optional):</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username to help us verify">
+            </div>
+
+            <div class="form-group">
+                <label for="reason">💭 Reason for leaving (optional):</label>
+                <textarea id="reason" name="reason" placeholder="Tell us why you're leaving... (optional)"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>✅ Confirmation:</label>
+                <div style="color: #e2e8f0; font-size: 14px;">
+                    <input type="checkbox" id="confirm" required style="width: auto; margin-right: 8px;">
+                    <label for="confirm" style="display: inline;">I understand that this action is permanent and cannot be undone</label>
+                </div>
+            </div>
+
+            <button type="submit">🔒 Submit Deletion Request</button>
+        </form>
+
+        <div class="note">
+            <p><strong>📋 What happens next?</strong></p>
+            <ul>
+                <li>After submitting, your email client will open with a pre-filled message</li>
+                <li>Please click "Send" to complete your request</li>
+                <li>We will process your request within 2-3 business days</li>
+                <li>You will receive a confirmation email once your account is deleted</li>
+                <li>If you have any issues, contact us directly at <strong>aqeel.raja83939@gmail.com</strong></li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p><a href="index.html">📜 Privacy Policy</a> | <a href="#">🏠 Home</a></p>
+            <p style="margin-top: 10px;">© 2026 Global Poker. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('deletionForm').addEventListener('submit', function(e) {
+            // Show success message (the email will still open)
+            setTimeout(function() {
+                document.getElementById('successMessage').style.display = 'block';
+            }, 500);
+            
+            // Allow the form to submit normally (opens email client)
+            return true;
+        });
+    </script>
+</body>
+</html>
